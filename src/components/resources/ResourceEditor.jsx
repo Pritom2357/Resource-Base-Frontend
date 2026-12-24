@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SimilarityChecker from './SimilarityChecker';
@@ -43,7 +44,7 @@ function ResourceEditor({initialData = null, isEdit = false, resourceId = null})
         if(!resourceUrl) return;
 
         try {
-            const response = await fetch(`https://resource-base-backend-production.up.railway.app/api/resources/check-similarity?url=${encodeURIComponent(resourceUrl)}`);
+            const response = await fetch(`${API_URL}/api/resources/check-similarity?url=${encodeURIComponent(resourceUrl)}`);
 
             if(response.ok){
                 const data = await response.json();
@@ -127,8 +128,8 @@ function ResourceEditor({initialData = null, isEdit = false, resourceId = null})
 
             const response = await fetch(
                 isEdit 
-                    ? `https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}`
-                    : 'https://resource-base-backend-production.up.railway.app/api/resources', 
+                    ? `${API_URL}/api/resources/${resourceId}`
+                    : `${API_URL}/api/resources`, 
                 {
                     method: isEdit ? 'PUT' : 'POST',
                     headers: {

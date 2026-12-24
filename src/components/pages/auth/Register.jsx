@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import { useLoading } from '../../context/LoadingContext';
@@ -66,7 +67,7 @@ function Register() {
         setIsLoading(true);
 
         try {
-          const response = await fetch('https://resource-base-backend-production.up.railway.app/auth/register', {
+          const response = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
             headers:{
               'Content-type': 'application/json'

@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthProvider';
@@ -32,7 +33,7 @@ function EditResourcePage() {
                 }
 
                 const response = await fetch(
-                        `https://resource-base-backend-production.up.railway.app/api/resources/${id}`, {
+                        `${API_URL}/api/resources/${id}`, {
                             headers: {
                                 'Authorization': `Bearer ${token}`
                             }

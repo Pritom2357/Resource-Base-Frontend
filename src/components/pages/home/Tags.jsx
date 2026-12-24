@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../../layout/Header';
@@ -37,7 +38,7 @@ function Tags() {
                 return;
             }
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/tags/popular?limit=1000`
+                `${API_URL}/api/resources/tags/popular?limit=1000`
             );
 
             if (!response.ok) {

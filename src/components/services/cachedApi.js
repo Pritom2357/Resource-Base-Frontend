@@ -1,7 +1,8 @@
+import { API_URL as SERVER_URL } from '../../config.js';
 import { cache } from "react";
 import { useCache } from "../context/CacheContext";
 
-const API_URL = "https://resource-base-backend-production.up.railway.app/api";
+const API_URL = `${SERVER_URL}/api`;
 
 const getAuthHeaders = ()=>{
     const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');

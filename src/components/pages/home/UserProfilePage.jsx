@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { cache, useEffect, useState } from 'react'
 import { useAuth } from '../../context/AuthProvider'
 import { Link, useParams } from 'react-router-dom'
@@ -68,7 +69,7 @@ function UserProfilePage() {
                 if(isCurrentUser){
                     setIsOwner(true);
                     response = await fetch(
-                        'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                        `${API_URL}/api/users/profile`,
                         {
                             headers: {
                                 'Authorization': `Bearer ${localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken')}`
@@ -78,7 +79,7 @@ function UserProfilePage() {
                 }else{
                     setIsOwner(false);
                     response = await fetch(
-                        `https://resource-base-backend-production.up.railway.app/api/users/${profileUsername}`
+                        `${API_URL}/api/users/${profileUsername}`
                     );
                 }
 
@@ -102,7 +103,7 @@ function UserProfilePage() {
         const fetchUserResources = async ()=>{
            try {
                 const response = await fetch(
-                    `https://resource-base-backend-production.up.railway.app/api/users/${profileUsername}/resources`
+                    `${API_URL}/api/users/${profileUsername}/resources`
                 );
 
                 if(response.ok){
@@ -121,7 +122,7 @@ function UserProfilePage() {
 
             try {
                 const response = await fetch(
-                    `https://resource-base-backend-production.up.railway.app/api/users/${profileUsername}/tags/viewed`
+                    `${API_URL}/api/users/${profileUsername}/tags/viewed`
                 );
 
                 if(response.ok){
@@ -151,7 +152,7 @@ function UserProfilePage() {
         try {
           // Fetch badge counts
           const countsResponse = await fetch(
-            `https://resource-base-backend-production.up.railway.app/api/users/${profileUsername}/badge-counts`
+            `${API_URL}/api/users/${profileUsername}/badge-counts`
           );
           
           if (countsResponse.ok) {
@@ -161,7 +162,7 @@ function UserProfilePage() {
           }
           
           const badgesResponse = await fetch(
-            `https://resource-base-backend-production.up.railway.app/api/users/${profileUsername}/badges`
+            `${API_URL}/api/users/${profileUsername}/badges`
           );
           
           if (badgesResponse.ok) {
@@ -192,7 +193,7 @@ function UserProfilePage() {
           setIsLoadingBadges(true);
           
           const response = await fetch(
-            `https://resource-base-backend-production.up.railway.app/api/users/recalculate-badges`,
+            `${API_URL}/api/users/recalculate-badges`,
             {
               method: 'GET',
               headers: {

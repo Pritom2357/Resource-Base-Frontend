@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PolicyModal from './PolicyModal';
@@ -42,7 +43,7 @@ function Footer() {
 
     try {
         const response = await fetch(
-            `https://resource-base-backend-production.up.railway.app/api/newsletter/subscribe`,
+            `${API_URL}/api/newsletter/subscribe`,
             {
                 method: 'POST',
                 headers: {

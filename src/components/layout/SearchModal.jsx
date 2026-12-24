@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { useLoading } from '../context/LoadingContext';
@@ -40,7 +41,7 @@ function SearchModal({isOpen, onClose}) {
             }
             
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/resources/tags/popular'
+                `${API_URL}/api/resources/tags/popular`
             );
 
             if(response.ok){

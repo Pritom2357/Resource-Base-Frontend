@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useEffect, useState } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { useCache } from '../context/CacheContext';
@@ -24,7 +25,7 @@ function Sidebar() {
             }
             
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/tags/popular`
+                `${API_URL}/api/resources/tags/popular`
             );
     
             if(response.ok){

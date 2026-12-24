@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState, useEffect } from 'react'
 
 function ResourceItem({resource, onChange, onRemove, showRemove, index}) {
@@ -18,7 +19,7 @@ function ResourceItem({resource, onChange, onRemove, showRemove, index}) {
       // console.log("Fetching metadata for:", url); // Debug log
       
       const response = await fetch(
-        `https://resource-base-backend-production.up.railway.app/api/resources/extract-metadata?url=${encodeURIComponent(url)}`
+        `${API_URL}/api/resources/extract-metadata?url=${encodeURIComponent(url)}`
       );
       
       if (response.ok) {

@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useState } from 'react'
 import { useLoading } from '../../context/LoadingContext';
 import { Link } from 'react-router-dom';
@@ -23,7 +24,7 @@ function ForgotPassword() {
         showLoading("Processing your request...");
 
         try {
-            const response = await fetch('https://resource-base-backend-production.up.railway.app/auth/forgot-password', {
+            const response = await fetch(`${API_URL}/auth/forgot-password`, {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json'

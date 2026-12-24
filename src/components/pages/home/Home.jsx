@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Sidebar from '../../layout/Sidebar';
@@ -55,7 +56,7 @@ function Home() {
       }
 
       const response = await fetch(
-        'https://resource-base-backend-production.up.railway.app/api/users/stats/weekly', {
+        `${API_URL}/api/users/stats/weekly`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -109,7 +110,7 @@ function Home() {
         }
         
         const response = await fetch(
-          'https://resource-base-backend-production.up.railway.app/api/users/preferences',
+          `${API_URL}/api/users/preferences`,
           {
             headers: {
               'Authorization': `Bearer ${token}`
@@ -173,7 +174,7 @@ function Home() {
       const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
       
       const response = await fetch(
-        `https://resource-base-backend-production.up.railway.app/api/resources/personalized?limit=${resourcesPerPage}&offset=${(currentPage - 1) * resourcesPerPage}`,
+        `${API_URL}/api/resources/personalized?limit=${resourcesPerPage}&offset=${(currentPage - 1) * resourcesPerPage}`,
         {
           headers: {
             'Authorization': `Bearer ${token}`

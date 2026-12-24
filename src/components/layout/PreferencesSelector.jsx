@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState, useEffect } from 'react';
 import { useLoading } from '../context/LoadingContext';
 
@@ -17,7 +18,7 @@ function PreferencesSelector({ onSave, onCancel }) {
         showLoading('Loading preferences data...');
         
         const categoriesResponse = await fetch(
-          'https://resource-base-backend-production.up.railway.app/api/resources/categories'
+          `${API_URL}/api/resources/categories`
         );
         
         if (!categoriesResponse.ok) {
@@ -28,7 +29,7 @@ function PreferencesSelector({ onSave, onCancel }) {
         setCategories(categoriesData);
         
         const tagsResponse = await fetch(
-          'https://resource-base-backend-production.up.railway.app/api/resources/tags/popular?limit=50'
+          `${API_URL}/api/resources/tags/popular?limit=50`
         );
         
         if (!tagsResponse.ok) {
@@ -82,7 +83,7 @@ function PreferencesSelector({ onSave, onCancel }) {
       const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
       
       const response = await fetch(
-        'https://resource-base-backend-production.up.railway.app/api/users/preferences',
+        `${API_URL}/api/users/preferences`,
         {
           method: 'POST',
           headers: {

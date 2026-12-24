@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Sidebar from '../../layout/Sidebar';
@@ -134,7 +135,7 @@ function ResourceDetailPage() {
                     // console.log(`❌ CACHE MISS: ${resourceCacheKey}`);
                 }
 
-                const response = await fetch(`https://resource-base-backend-production.up.railway.app/api/resources/${id}`);
+                const response = await fetch(`${API_URL}/api/resources/${id}`);
 
                 if (!response.ok) {
                     throw new Error('Resource not found');
@@ -163,10 +164,10 @@ function ResourceDetailPage() {
                 if (!token) return;
 
                 const [voteResponse, bookmarkResponse] = await Promise.all([
-                    fetch(`https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}/user-vote`, {
+                    fetch(`${API_URL}/api/resources/${resourceId}/user-vote`, {
                         headers: { Authorization: `Bearer ${token}` }
                     }),
-                    fetch(`https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}/bookmark-status`, {
+                    fetch(`${API_URL}/api/resources/${resourceId}/bookmark-status`, {
                         headers: { Authorization: `Bearer ${token}` }
                     })
                 ]);
@@ -182,7 +183,7 @@ function ResourceDetailPage() {
                 }
 
                 const commentsResponse = await fetch(
-                    `https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}/comments`
+                    `${API_URL}/api/resources/${resourceId}/comments`
                 );
 
                 if (commentsResponse.ok) {
@@ -202,7 +203,7 @@ function ResourceDetailPage() {
         try {
             const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
             
-            await fetch(`https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}/view`, {
+            await fetch(`${API_URL}/api/resources/${resourceId}/view`, {
                 method: 'POST',
                 headers: {
                     ...(token ? { 'Authorization': `Bearer ${token}` } : {})
@@ -242,7 +243,7 @@ function ResourceDetailPage() {
                 throw new Error('Authentication required. Please log in.');
             }
 
-            const response = await fetch(`https://resource-base-backend-production.up.railway.app/api/resources/${id}/comment`, {
+            const response = await fetch(`${API_URL}/api/resources/${id}/comment`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -315,7 +316,7 @@ function ResourceDetailPage() {
             }
 
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/${id}/vote`,
+                `${API_URL}/api/resources/${id}/vote`,
                 {
                     method: 'POST',
                     headers: {
@@ -379,7 +380,7 @@ function ResourceDetailPage() {
             }
 
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/${id}/bookmark`,
+                `${API_URL}/api/resources/${id}/bookmark`,
                 {
                     method: 'POST',
                     headers: {

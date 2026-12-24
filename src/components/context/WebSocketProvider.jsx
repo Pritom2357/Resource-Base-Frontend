@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {io} from 'socket.io-client'
 import { useAuth } from './AuthProvider';
@@ -17,7 +18,7 @@ export function WebSocketProvider({children}) {
     if(isAuthenticated && user){
       const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
 
-      socketInstance = io('https://resource-base-backend-production.up.railway.app', {
+      socketInstance = io(API_URL, {
         auth: {token},
         transports: ['websocket', 'polling'], 
         reconnectionAttempts: 5,
@@ -99,7 +100,7 @@ export function WebSocketProvider({children}) {
 
       // Add the includeRead parameter to the URL
       const response = await fetch(
-        `https://resource-base-backend-production.up.railway.app/api/notifications?includeRead=${includeRead}`, {
+        `${API_URL}/api/notifications?includeRead=${includeRead}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -131,7 +132,7 @@ export function WebSocketProvider({children}) {
       setUnreadCount(prev => Math.max(0, prev - 1));
       
       await fetch(
-        `https://resource-base-backend-production.up.railway.app/api/notifications/${notificationId}/read`,
+        `${API_URL}/api/notifications/${notificationId}/read`,
         {
           method: 'POST',
           headers: {
@@ -155,7 +156,7 @@ export function WebSocketProvider({children}) {
       setUnreadCount(0);
 
       await fetch(
-        'https://resource-base-backend-production.up.railway.app/api/notifications/mark-all-read', {
+        `${API_URL}/api/notifications/mark-all-read`, {
           method: 'POST', 
           headers: {
             'Authorization': `Bearer ${token}`

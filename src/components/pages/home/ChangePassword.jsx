@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react'
 import { useAuth } from '../../context/AuthProvider'
 import { useNavigate } from 'react-router-dom';
@@ -69,7 +70,7 @@ function ChangePassword() {
             const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
 
             let response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/auth/change-password`, {
+                `${API_URL}/auth/change-password`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -87,7 +88,7 @@ function ChangePassword() {
                 const newToken = await refreshAccessToken();
                 if(newToken){
                     response = await fetch(
-                        `https://resource-base-backend-production.up.railway.app/auth/change-password`, {
+                        `${API_URL}/auth/change-password`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',

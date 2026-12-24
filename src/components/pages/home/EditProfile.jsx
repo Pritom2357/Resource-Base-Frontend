@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthProvider';
 import { useNavigate } from 'react-router-dom';
@@ -55,7 +56,7 @@ function EditProfile() {
                 }
                 
                 const response = await fetch(
-                    'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                    `${API_URL}/api/users/profile`,
                     {
                         headers: {
                             'Authorization': `Bearer ${token}`
@@ -69,7 +70,7 @@ function EditProfile() {
                     if (newToken) {
                         // Retry with new token
                         const retryResponse = await fetch(
-                            'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                            `${API_URL}/api/users/profile`,
                             {
                                 headers: {
                                     'Authorization': `Bearer ${newToken}`
@@ -192,7 +193,7 @@ function EditProfile() {
             formDataUpload.append('image', selectedFile);
             
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/users/upload-image',
+                `${API_URL}/api/users/upload-image`,
                 {
                     method: 'POST',
                     headers: {
@@ -253,7 +254,7 @@ function EditProfile() {
             };
             
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                `${API_URL}/api/users/profile`,
                 {
                     method: 'PUT',
                     headers: {

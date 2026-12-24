@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { cache, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Sidebar from '../../layout/Sidebar';
@@ -30,11 +31,11 @@ function SearchResults() {
 
                 if(tag){
                     cacheKey = `search-tag-${tag}`;
-                    url = `https://resource-base-backend-production.up.railway.app/api/resources/search?tag=${encodeURIComponent(tag)}`;
+                    url = `${API_URL}/api/resources/search?tag=${encodeURIComponent(tag)}`;
 
                 }else if(category){
                     cacheKey = `search-category-${category}`;
-                    url = `https://resource-base-backend-production.up.railway.app/api/resources/search?category=${encodeURIComponent(category)}`;
+                    url = `${API_URL}/api/resources/search?category=${encodeURIComponent(category)}`;
 
                     if(isValidCache('categories')){
                         const categories = getCachedData('categories');
@@ -46,7 +47,7 @@ function SearchResults() {
 
                 } else if(query){
                     cacheKey = `search-query-${query}`;
-                    url = `https://resource-base-backend-production.up.railway.app/api/resources/search?q=${encodeURIComponent(query)}`
+                    url = `${API_URL}/api/resources/search?q=${encodeURIComponent(query)}`
                 }else{
                     setResources([]);
                     setError("No search parameters provided");

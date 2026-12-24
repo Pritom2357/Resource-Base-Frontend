@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthProvider';
 
@@ -20,7 +21,7 @@ function TagInput({tags, onChange, maxTags = 5}) {
     const fetchPopularTags = async () => {
         try {
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/resources/tags/popular?limit=1000'
+                `${API_URL}/api/resources/tags/popular?limit=1000`
             );
 
             if (response.ok) {
@@ -100,7 +101,7 @@ function TagInput({tags, onChange, maxTags = 5}) {
             const token = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
             
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/resources/tags/find-or-create',
+                `${API_URL}/api/resources/tags/find-or-create`,
                 {
                     method: 'POST',
                     headers: {

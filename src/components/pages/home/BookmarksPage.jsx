@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../../layout/Header';
@@ -48,7 +49,7 @@ function BookmarksPage() {
             }
             
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/resources/bookmarks',
+                `${API_URL}/api/resources/bookmarks`,
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -86,7 +87,7 @@ function BookmarksPage() {
             }
             
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/${resourceId}/bookmark`,
+                `${API_URL}/api/resources/${resourceId}/bookmark`,
                 {
                     method: 'DELETE',
                     headers: {

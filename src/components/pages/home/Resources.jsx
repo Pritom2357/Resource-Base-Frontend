@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
@@ -55,7 +56,7 @@ function Resources() {
   
       console.log("Fetching resources for page", currentPage);
       const response = await fetch(
-        `https://resource-base-backend-production.up.railway.app/api/resources?sortBy=${sortBy}&limit=${resourcesPerPage}&offset=${(currentPage - 1) * resourcesPerPage}`,
+        `${API_URL}/api/resources?sortBy=${sortBy}&limit=${resourcesPerPage}&offset=${(currentPage - 1) * resourcesPerPage}`,
         {
           headers: token ? { 'Authorization': `Bearer ${token}` } : {}
         }

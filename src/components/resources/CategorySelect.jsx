@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useEffect, useState, useRef } from 'react'
 
 function CategorySelect({value, onChange}) {
@@ -46,7 +47,7 @@ function CategorySelect({value, onChange}) {
     const fetchCategories = async () => {
         try {
             setIsLoading(true);
-            const response = await fetch('https://resource-base-backend-production.up.railway.app/api/resources/categories');
+            const response = await fetch(`${API_URL}/api/resources/categories`);
 
             if(!response.ok){
                 throw new Error('Failed to fetch categories');

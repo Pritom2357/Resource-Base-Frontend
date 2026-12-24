@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../../layout/Header';
@@ -32,7 +33,7 @@ function Categories() {
 
         try {
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/resources/categories`
+                `${API_URL}/api/resources/categories`
             );
 
             if (!response.ok) {

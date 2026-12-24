@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCache } from '../context/CacheContext';
@@ -31,7 +32,7 @@ function SimilarResources({ resourceId, tags = [] }) {
         // console.log("Fetching similar resources with tags:", tagString);
         
         const response = await fetch(
-          `https://resource-base-backend-production.up.railway.app/api/resources/similar?resourceId=${resourceId}&tags=${tagString}`
+          `${API_URL}/api/resources/similar?resourceId=${resourceId}&tags=${tagString}`
         );
         
         if (response.ok) {

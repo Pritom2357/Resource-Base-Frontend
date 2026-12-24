@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import React, { createContext, useContext, useEffect, useState } from 'react'
 // import { useNavigate } from 'react-router-dom';
 
@@ -80,7 +81,7 @@ function AuthProvider({children}){
 
         try {
             const response = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                `${API_URL}/api/users/profile`,
                 {
                     headers: {
                         'Authorization': `Bearer ${tokens.accessToken}`
@@ -108,7 +109,7 @@ function AuthProvider({children}){
             const refreshToken = localStorage.getItem('refreshToken') || sessionStorage.getItem('refreshToken');
 
             if(refreshToken){
-                await fetch('https://resource-base-backend-production.up.railway.app/auth/logout', {
+                await fetch(`${API_URL}/auth/logout`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -142,7 +143,7 @@ function AuthProvider({children}){
                 return null;
             }
             
-            const response = await fetch('https://resource-base-backend-production.up.railway.app/auth/token', {
+            const response = await fetch(`${API_URL}/auth/token`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -159,7 +160,7 @@ function AuthProvider({children}){
             const newAccessToken = data.accessToken;
 
             const userResponse = await fetch(
-                'https://resource-base-backend-production.up.railway.app/api/users/profile',
+                `${API_URL}/api/users/profile`,
                 {
                     headers: {
                         'Authorization': `Bearer ${newAccessToken}`

@@ -1,3 +1,4 @@
+import { API_URL } from '../../../config.js';
 import React, { useEffect, useState } from 'react'
 import { useLoading } from '../../context/LoadingContext';
 import Sidebar from '../../layout/Sidebar';
@@ -74,7 +75,7 @@ function Users() {
             // console.log(`❌ CACHE MISS: ${cacheKey}`);
             
             const response = await fetch(
-                `https://resource-base-backend-production.up.railway.app/api/users/all?limit=${usersPerPage}&offset=${(currentPage - 1) * usersPerPage}`
+                `${API_URL}/api/users/all?limit=${usersPerPage}&offset=${(currentPage - 1) * usersPerPage}`
             );
 
             if(!response.ok){
